@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>体态修复 · 入门塑形训练计划</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EEF0EC;
+    --card:#FBFBF8;
+    --ink:#1B2622;
+    --ink-soft:#56625B;
+    --line:#D8DCD4;
+    --accent:#C13E63;
+    --accent-deep:#9C2F4F;
+    --accent-tint:#F6E2E9;
+    --serif:"Noto Serif SC", Songti SC, "Source Han Serif SC", serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    --mono:"Space Mono","SFMono-Regular",Menlo,monospace;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--sans);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.8;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  ::selection{background:var(--accent-tint);}
+
+  .wrap{max-width:780px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- eyebrow / labels ---------- */
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:.72rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:700;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    border-bottom:1px solid var(--line);
+    padding:clamp(48px,9vw,96px) 0 clamp(40px,7vw,72px);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr 240px;
+    gap:48px;
+    align-items:center;
+  }
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:clamp(2.3rem,6.2vw,3.7rem);
+    line-height:1.18;
+    letter-spacing:.01em;
+    margin:18px 0 0;
+  }
+  .hero h1 .thin{color:var(--accent);}
+  .thesis{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:clamp(1.15rem,2.6vw,1.5rem);
+    line-height:1.6;
+    margin-top:22px;
+    color:var(--ink);
+    max-width:30ch;
+  }
+  .meta{
+    margin-top:26px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .pill{
+    font-family:var(--mono);
+    font-size:.72rem;
+    letter-spacing:.04em;
+    color:var(--ink-soft);
+    border:1px solid var(--line);
+    border-radius:100px;
+    padding:5px 13px;
+    background:var(--card);
+  }
+
+  /* ---------- plumb line svg ---------- */
+  .plumb{width:100%;height:auto;display:block;}
+  .pl-line{stroke:var(--ink);stroke-width:1.4;stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.1s .2s ease forwards;}
+  .pl-node{fill:var(--accent);opacity:0;animation:pop .4s ease forwards;}
+  .pl-ghost{fill:var(--card);stroke:var(--ink-soft);stroke-width:1.4;opacity:0;animation:pop .4s 1s ease forwards;}
+  .pl-dash{stroke:var(--ink-soft);stroke-width:1;stroke-dasharray:2.5 3;fill:none;opacity:0;animation:fade .5s 1.05s ease forwards;}
+  .pl-slouch{stroke:var(--accent);stroke-width:1.4;stroke-dasharray:4 3;fill:none;opacity:0;animation:fade .5s 1.1s ease forwards;}
+  .pl-arrow{stroke:var(--accent);stroke-width:1.4;fill:none;opacity:0;animation:fade .5s 1.2s ease forwards;}
+  .pl-label{fill:var(--ink-soft);font-family:var(--mono);font-size:13px;}
+  .pl-n1{animation-delay:.55s}.pl-n2{animation-delay:.68s}.pl-n3{animation-delay:.8s}.pl-n4{animation-delay:.9s}.pl-n5{animation-delay:1s}
+  .plumb-cap{
+    font-size:.82rem;
+    color:var(--ink-soft);
+    line-height:1.6;
+    margin-top:14px;
+    text-align:center;
+  }
+  .plumb-cap b{color:var(--ink);font-weight:700;}
+
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @keyframes pop{from{opacity:0;transform:scale(.2);}to{opacity:1;transform:scale(1);}}
+  @keyframes fade{to{opacity:1;}}
+
+  /* ---------- MAIN / SPINE ---------- */
+  main{position:relative;padding:8px 0 0;}
+  .spine{
+    position:absolute;
+    left:calc((100% - 780px)/2 + 24px + 13px);
+    top:30px;bottom:120px;width:2px;
+    background:linear-gradient(var(--line),var(--line));
+    transform:scaleY(0);transform-origin:top;
+    animation:grow 1.4s .3s cubic-bezier(.7,0,.3,1) forwards;
+  }
+  @keyframes grow{to{transform:scaleY(1);}}
+  @media(max-width:828px){.spine{left:37px;}}
+
+  .block{
+    position:relative;
+    padding:clamp(44px,7vw,76px) 0 0;
+    opacity:0;transform:translateY(14px);
+    transition:opacity .7s ease,transform .7s ease;
+  }
+  .block.in{opacity:1;transform:none;}
+  .num{
+    position:relative;
+    display:inline-flex;align-items:center;justify-content:center;
+    width:28px;height:28px;border-radius:50%;
+    background:var(--accent);color:#fff;
+    font-family:var(--mono);font-size:.78rem;font-weight:700;
+    margin-bottom:18px;
+    box-shadow:0 0 0 5px var(--paper);
+  }
+  .block h2{
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:clamp(1.5rem,3.6vw,2.05rem);
+    line-height:1.3;
+    margin-bottom:6px;
+    letter-spacing:.01em;
+  }
+  .sub{color:var(--ink-soft);font-size:.95rem;margin-bottom:26px;}
+
+  /* ---------- diagnosis cards ---------- */
+  .dx{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:24px 26px;
+    margin-bottom:18px;
+  }
+  .dx-tag{
+    font-family:var(--mono);font-size:.7rem;font-weight:700;
+    letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:8px;
+  }
+  .dx h3{
+    font-family:var(--serif);font-weight:700;
+    font-size:1.2rem;line-height:1.45;margin-bottom:16px;
+  }
+  .dx-row{display:flex;gap:16px;padding:11px 0;border-top:1px solid var(--line);}
+  .dx-k{
+    flex:0 0 64px;
+    font-size:.82rem;color:var(--accent-deep);font-weight:700;
+    padding-top:2px;
+  }
+  .dx-v{flex:1;font-size:.96rem;color:var(--ink);}
+  .strike{color:var(--ink-soft);}
+
+  /* ---------- thesis strip ---------- */
+  .strip{
+    background:var(--ink);
+    color:#EDEFEB;
+    border-radius:14px;
+    padding:28px 30px;
+    margin-top:24px;
+  }
+  .strip .eyebrow{color:var(--accent);opacity:.95;}
+  .strip p{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(1.1rem,2.4vw,1.4rem);
+    line-height:1.6;margin-top:12px;
+  }
+  .strip .hl{color:#fff;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:1px;}
+
+  /* ---------- overview cards ---------- */
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+  }
+  .ocard{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:22px 20px;
+    border-top:3px solid var(--accent);
+  }
+  .ocard .k{
+    font-family:var(--mono);font-size:.78rem;font-weight:700;
+    letter-spacing:.05em;color:var(--accent);
+  }
+  .ocard h4{font-family:var(--serif);font-size:1.12rem;font-weight:700;margin:7px 0 9px;line-height:1.4;}
+  .ocard p{font-size:.9rem;color:var(--ink-soft);line-height:1.7;}
+
+  /* ---------- callout ---------- */
+  .note{
+    border-left:3px solid var(--accent);
+    background:var(--accent-tint);
+    border-radius:0 12px 12px 0;
+    padding:16px 20px;
+    margin-top:18px;
+    font-size:.93rem;line-height:1.75;
+  }
+  .note b{color:var(--accent-deep);}
+  .note.warm-up{
+    background:var(--card);border-left-color:var(--ink);
+  }
+  .note.warm-up b{color:var(--ink);}
+
+  /* ---------- exercise rows ---------- */
+  .ex{
+    padding:15px 0;
+    border-top:1px solid var(--line);
+  }
+  .ex:first-child{border-top:none;}
+  .ex-head{
+    display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  }
+  .ex-name{font-weight:700;font-size:1.02rem;line-height:1.4;}
+  .ex-name .tag{
+    display:inline-block;
+    font-family:var(--mono);font-size:.62rem;font-weight:700;
+    letter-spacing:.06em;
+    color:#fff;background:var(--accent);
+    border-radius:5px;padding:2px 7px;
+    vertical-align:middle;margin-left:7px;
+    transform:translateY(-1px);
+  }
+  .ex-rx{
+    flex:0 0 auto;
+    font-family:var(--mono);font-weight:700;font-size:1.02rem;
+    color:var(--accent);white-space:nowrap;
+  }
+  .ex-cue{font-size:.9rem;color:var(--ink-soft);line-height:1.65;margin-top:4px;}
+
+  /* ---------- day cards ---------- */
+  .day{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:24px 26px;margin-top:16px;
+  }
+  .day-head{
+    display:flex;align-items:baseline;gap:14px;
+    padding-bottom:16px;margin-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+  .day-tag{
+    font-family:var(--mono);font-weight:700;font-size:.82rem;
+    letter-spacing:.08em;color:#fff;background:var(--accent);
+    border-radius:7px;padding:5px 11px;
+  }
+  .day-title{font-family:var(--serif);font-weight:700;font-size:1.22rem;}
+
+  /* ---------- form cue list ---------- */
+  .cue-item{
+    display:flex;gap:18px;
+    padding:18px 0;
+    border-top:1px solid var(--line);
+  }
+  .cue-item:first-child{border-top:none;}
+  .cue-no{
+    flex:0 0 auto;
+    font-family:var(--mono);font-weight:700;font-size:1.1rem;
+    color:var(--accent);line-height:1.5;
+  }
+  .cue-tx{font-size:.97rem;line-height:1.75;}
+  .cue-tx b{color:var(--ink);font-weight:700;}
+
+  /* ---------- footer ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    margin-top:clamp(56px,9vw,90px);
+    padding:34px 0 56px;
+    text-align:center;
+  }
+  footer .big{font-family:var(--serif);font-weight:700;font-size:1.35rem;color:var(--ink);}
+  footer .sm{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;color:var(--ink-soft);margin-top:10px;text-transform:uppercase;}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:720px){
+    .hero-grid{grid-template-columns:1fr;gap:38px;}
+    .hero-art{max-width:230px;margin:0 auto;}
+    .cards{grid-template-columns:1fr;}
+    .dx-row{flex-direction:column;gap:4px;}
+    .dx-k{flex-basis:auto;}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+    .pl-line{stroke-dashoffset:0;}
+    .pl-node,.pl-ghost,.pl-dash,.pl-slouch,.pl-arrow{opacity:1;}
+    .spine{transform:scaleY(1);}
+    .block{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Posture × Strength · 个人训练计划</span>
+        <h1>体态修复<span class="thin"> · </span><br>入门塑形训练计划</h1>
+        <p class="thesis">把变弱的练强，把变紧的放松。</p>
+        <div class="meta">
+          <span class="pill">基本无运动基础</span>
+          <span class="pill">每周 3 练</span>
+          <span class="pill">每日 10 分钟激活</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg class="plumb" viewBox="0 0 230 450" xmlns="http://www.w3.org/2000/svg" aria-label="体态铅垂线示意">
+          <!-- ideal plumb line -->
+          <line class="pl-line" x1="135" y1="30" x2="135" y2="425"/>
+          <!-- slouch line (current forward head + shoulders) -->
+          <path class="pl-slouch" d="M198,58 Q176,100 172,140"/>
+          <!-- connectors current -> ideal -->
+          <line class="pl-dash" x1="140" y1="58" x2="193" y2="58"/>
+          <line class="pl-dash" x1="140" y1="140" x2="167" y2="140"/>
+          <!-- correction arrow -->
+          <path class="pl-arrow" d="M193,44 q-14,-3 -22,4"/>
+          <path class="pl-arrow" d="M171,48 l0,-7 l7,3"/>
+          <!-- ghost (current) nodes -->
+          <circle class="pl-ghost" cx="198" cy="58" r="5.5"/>
+          <circle class="pl-ghost" cx="172" cy="140" r="5.5"/>
+          <!-- ideal nodes -->
+          <circle class="pl-node pl-n1" cx="135" cy="58" r="5.5"/>
+          <circle class="pl-node pl-n2" cx="135" cy="140" r="5.5"/>
+          <circle class="pl-node pl-n3" cx="135" cy="250" r="5.5"/>
+          <circle class="pl-node pl-n4" cx="135" cy="335" r="5.5"/>
+          <circle class="pl-node pl-n5" cx="135" cy="418" r="5.5"/>
+          <!-- labels -->
+          <text class="pl-label" x="118" y="62" text-anchor="end">耳</text>
+          <text class="pl-label" x="118" y="144" text-anchor="end">肩</text>
+          <text class="pl-label" x="118" y="254" text-anchor="end">髋</text>
+          <text class="pl-label" x="118" y="339" text-anchor="end">膝</text>
+          <text class="pl-label" x="118" y="422" text-anchor="end">踝</text>
+        </svg>
+        <p class="plumb-cap"><b>理想体态：</b>耳 · 肩 · 髋 · 膝 · 踝 落在同一条垂线上。<br>现在头和肩在身体前方 —— 目标是把它们拉回线上。</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="spine"></div>
+
+  <!-- ========== 01 ========== -->
+  <section class="block" id="s1">
+    <div class="wrap">
+      <div class="num">01</div>
+      <h2>先搞清楚问题出在哪</h2>
+      <p class="sub">这几个问题其实是连在一起的两套模式 —— 明白原因，后面的动作才讲得通。</p>
+
+      <div class="dx">
+        <div class="dx-tag">问题一 · 肩颈</div>
+        <h3>肩内扣 · 头前倾 · 肩颈又硬又酸</h3>
+        <div class="dx-row">
+          <span class="dx-k">真正原因</span>
+          <span class="dx-v">典型「上交叉综合征」：胸肌、上斜方肌、肩胛提肌变得又紧又短，而背部中下段被拉长、变弱。肩颈酸痛，是上斜方肌一直在超负荷地"扛"着前倾的头。</span>
+        </div>
+        <div class="dx-row">
+          <span class="dx-k">怎么修</span>
+          <span class="dx-v">放松胸 + 上斜方，强化中下背，激活颈深屈肌。</span>
+        </div>
+      </div>
+
+      <div class="dx">
+        <div class="dx-tag">问题二 · 小腹</div>
+        <h3>人很瘦，但小肚子突出</h3>
+        <div class="dx-row">
+          <span class="dx-k">真正原因</span>
+          <span class="dx-v">大概率不是脂肪，而是「骨盆前倾」：髋屈肌紧、臀肌和深层核心弱，骨盆被往前拽，小腹就被顶出来。</span>
+        </div>
+        <div class="dx-row">
+          <span class="dx-k">怎么修</span>
+          <span class="dx-v">练臀、练深层核心、放松髋屈肌。<span class="strike">（靠卷腹、靠节食都没用。）</span></span>
+        </div>
+      </div>
+
+      <div class="strip">
+        <span class="eyebrow">核心思路</span>
+        <p>把变弱的<span class="hl">（背 · 臀 · 深层核心）</span>练强，把变紧的<span class="hl">（胸 · 上斜方 · 髋屈肌）</span>放松。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 02 ========== -->
+  <section class="block" id="s2">
+    <div class="wrap">
+      <div class="num">02</div>
+      <h2>整体安排</h2>
+      <p class="sub">两条线并行：每日放松缓解酸痛，每周训练根治体态。</p>
+
+      <div class="cards">
+        <div class="ocard">
+          <span class="k">每天</span>
+          <h4>10 分钟放松激活</h4>
+          <p>最快缓解肩颈，越坚持越有效。久坐党尤其要做。</p>
+        </div>
+        <div class="ocard">
+          <span class="k">每周 3 次</span>
+          <h4>力量训练</h4>
+          <p>隔天，例如一 / 三 / 五。这是根治体态的部分。</p>
+        </div>
+        <div class="ocard">
+          <span class="k">前 2 周</span>
+          <h4>先学动作</h4>
+          <p>用很轻的重量，宁可轻、做标准，把动作模式练对再加重量。</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <b>时间预期 —</b> 肩颈酸痛，几天到两三周能明显减轻；体态的结构性改变，需要 6–12 周的持续训练。贵在坚持和动作质量。
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 03 ========== -->
+  <section class="block" id="s3">
+    <div class="wrap">
+      <div class="num">03</div>
+      <h2>每日放松激活</h2>
+      <p class="sub">约 10 分钟 · 最缓解肩颈 · 越频繁越好。</p>
+
+      <div class="day">
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">收下巴 Chin tuck<span class="tag">最关键</span></span><span class="ex-rx">10 次</span></div>
+          <div class="ex-cue">下巴水平后收，像挤双下巴，保持 3 秒。激活颈深屈肌，针对头前倾，直接缓解肩颈。</div>
+        </div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">上斜方肌拉伸</span><span class="ex-rx">30 秒/侧</span></div>
+          <div class="ex-cue">头侧倒，同侧手轻轻下压。放松酸痛的上斜方。</div>
+        </div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">肩胛提肌拉伸</span><span class="ex-rx">30 秒/侧</span></div>
+          <div class="ex-cue">看向腋下方向，手轻压后脑。放松肩颈交界处。</div>
+        </div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">胸肌拉伸</span><span class="ex-rx">30 秒/侧</span></div>
+          <div class="ex-cue">门框 / 墙角，手肘抬到肩高靠墙，身体前压。打开内扣的肩。</div>
+        </div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">墙天使 Wall angel</span><span class="ex-rx">10 次</span></div>
+          <div class="ex-cue">背贴墙，手臂贴墙上下滑。改善肩胛活动 + 胸椎。</div>
+        </div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">跪姿髋屈肌拉伸</span><span class="ex-rx">30 秒/侧</span></div>
+          <div class="ex-cue">弓步跪姿，骨盆收紧前送。放松紧张的髋屈肌，针对骨盆前倾。</div>
+        </div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">臀桥 Glute bridge</span><span class="ex-rx">15 次</span></div>
+          <div class="ex-cue">躺姿顶髋夹臀。唤醒沉睡的臀肌。</div>
+        </div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">死虫 Dead bug</span><span class="ex-rx">10 次/侧</span></div>
+          <div class="ex-cue">仰卧，对侧手脚伸展，腰贴地。深层核心 + 学会控制骨盆。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 04 ========== -->
+  <section class="block" id="s4">
+    <div class="wrap">
+      <div class="num">04</div>
+      <h2>每周 3 次力量训练</h2>
+      <p class="sub">隔天进行 · 三天一循环 · 这是修复体态的核心。</p>
+
+      <div class="note warm-up">
+        <b>通用热身（每次训练前）—</b> 跑步机快走 5 分钟 → 绳索面拉或墙天使 15 次 → 臀桥 15 次。<br>
+        <b>全程牢记 —</b> 用肘带动、肩胛向后下方收紧，<b>绝对不要耸肩</b>；收紧核心、肋骨下沉，腰别过度反弓。
+      </div>
+
+      <div class="day">
+        <div class="day-head"><span class="day-tag">DAY 01</span><span class="day-title">拉为主 · 核心</span></div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">高位下拉</span><span class="ex-rx">3 × 12</span></div>
+          <div class="ex-cue">肩胛先下沉再下拉，感受背阔，别用手臂硬拽。</div>
+        </div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">坐姿绳索划船（龙门架）</span><span class="ex-rx">3 × 12</span></div>
+          <div class="ex-cue">拉到腹部，挤压肩胛，停一下。</div>
+        </div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">绳索面拉<span class="tag">最重要</span></span><span class="ex-rx">3 × 15</span></div>
+          <div class="ex-cue">拉向额头，大臂抬高，结尾大拇指向后转（外旋）。重量要轻。</div>
+        </div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">哑铃臀桥（背靠卧推凳）</span><span class="ex-rx">3 × 12</span></div>
+          <div class="ex-cue">髋上放哑铃，顶峰夹臀停 1 秒。</div>
+        </div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">死虫 Dead bug</span><span class="ex-rx">3 × 10/侧</span></div>
+          <div class="ex-cue">全程腰贴住，别塌腰。</div>
+        </div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">侧平板支撑</span><span class="ex-rx">2 × 20–30 秒/侧</span></div>
+          <div class="ex-cue">身体一条直线。</div>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="day-head"><span class="day-tag">DAY 02</span><span class="day-title">腿 · 推（平衡）</span></div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">高脚杯深蹲（哑铃抱胸前）</span><span class="ex-rx">3 × 12</span></div>
+          <div class="ex-cue">蹲到大腿接近水平，膝盖对准脚尖。</div>
+        </div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">哑铃罗马尼亚硬拉 RDL</span><span class="ex-rx">3 × 10</span></div>
+          <div class="ex-cue">屈髋送臀向后，背挺直，感受大腿后侧 + 臀。</div>
+        </div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">单臂哑铃划船（一手一膝撑凳）</span><span class="ex-rx">3 × 12/臂</span></div>
+          <div class="ex-cue">肘向后向上，挤压背部。</div>
+        </div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">哑铃侧平举</span><span class="ex-rx">3 × 12</span></div>
+          <div class="ex-cue">重量很轻（2.5–5kg），练肩部线条。</div>
+        </div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">平板支撑 Plank</span><span class="ex-rx">3 × 20–40 秒</span></div>
+          <div class="ex-cue">收紧核心夹臀，别塌腰翘臀。</div>
+        </div>
+      </div>
+
+      <div class="day">
+        <div class="day-head"><span class="day-tag">DAY 03</span><span class="day-title">全身 · 体态强化</span></div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">上斜俯卧哑铃划船（凳调 30–45°）</span><span class="ex-rx">3 × 12</span></div>
+          <div class="ex-cue">趴着划，胸口贴凳，孤立中背，最适合修体态。</div>
+        </div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">高位下拉（对握或窄握）</span><span class="ex-rx">3 × 12</span></div>
+          <div class="ex-cue">同上，肩胛下沉发力。</div>
+        </div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">哑铃俯身后束飞鸟</span><span class="ex-rx">3 × 15</span></div>
+          <div class="ex-cue">微屈肘，手肘向两侧打开，练后三角。</div>
+        </div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">哑铃后撤箭步蹲</span><span class="ex-rx">3 × 10/腿</span></div>
+          <div class="ex-cue">后撤一步下蹲，练臀 + 平衡。</div>
+        </div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">绳索抗旋转 Pallof press（龙门架）</span><span class="ex-rx">3 × 12/侧</span></div>
+          <div class="ex-cue">侧身推拉，抗住旋转，深层核心，对小腹很有用。</div>
+        </div>
+        <div class="ex">
+          <div class="ex-head"><span class="ex-name">鸟狗式 Bird dog</span><span class="ex-rx">2 × 10/侧</span></div>
+          <div class="ex-cue">对侧手脚伸展，保持骨盆稳定。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 05 ========== -->
+  <section class="block" id="s5">
+    <div class="wrap">
+      <div class="num">05</div>
+      <h2>最容易做错的几个要点</h2>
+      <p class="sub">动作质量决定一切 —— 这几条比加重量重要得多。</p>
+
+      <div class="cue-item">
+        <span class="cue-no">01</span>
+        <span class="cue-tx"><b>所有划船 / 下拉：</b>想着「用手肘带动、肩胛向后下方收」，<b>别耸肩</b>。这是修复肩颈最关键的一点。</span>
+      </div>
+      <div class="cue-item">
+        <span class="cue-no">02</span>
+        <span class="cue-tx"><b>面拉：</b>拉向额头不是胸口，大臂抬高，结尾外旋（大拇指转向后）。专治圆肩 + 肩颈，重量一定要轻。</span>
+      </div>
+      <div class="cue-item">
+        <span class="cue-no">03</span>
+        <span class="cue-tx"><b>臀桥 / RDL：</b>顶峰主动夹臀，腰不要靠塌腰来发力。</span>
+      </div>
+      <div class="cue-item">
+        <span class="cue-no">04</span>
+        <span class="cue-tx"><b>全程收紧核心、肋骨下沉：</b>腰别过度反弓，这是对抗骨盆前倾的关键。</span>
+      </div>
+      <div class="cue-item">
+        <span class="cue-no">05</span>
+        <span class="cue-tx"><b>宁轻勿重：</b>感受到目标肌肉（背 / 臀）在发力，而不是斜方肌或手臂在代偿。</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p class="big">动作质量 ＞ 重量</p>
+      <p class="sm">Posture × Strength · 贵在坚持</p>
+    </div>
+  </footer>
+</main>
+
+<script>
+  // scroll reveal
+  const blocks=document.querySelectorAll('.block');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+    blocks.forEach(b=>io.observe(b));
+  }else{
+    blocks.forEach(b=>b.classList.add('in'));
+  }
+</script>
+</body>
+</html>
